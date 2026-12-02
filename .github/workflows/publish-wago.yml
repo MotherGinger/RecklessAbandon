@@ -51,9 +51,11 @@ jobs:
           cat .release-notes.md
 
       - name: Package and upload
+        # "<file name>:<label>". The label is the version shown on the site; without the ":"
+        # the packager uses the file name as the label too, despite what its help says
         uses: BigWigsMods/packager@v2
         with:
-          args: ${{ inputs.dry_run && '-d' || '' }} -n "{package-name}_{project-version}"
+          args: ${{ inputs.dry_run && '-d' || '' }} -n "{package-name}_{project-version}:{project-version}"
         env:
           # Only the Wago token is passed, so nothing else is uploaded
           WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}

@@ -66,7 +66,7 @@ jobs:
       - name: Build the zip
         uses: BigWigsMods/packager@v2
         with:
-          args: -d -n "{package-name}_{project-version}"
+          args: -d -n "{package-name}_{project-version}:{project-version}"
 
       - name: Push the tag
         if: env.PUSH_TAG
