@@ -60,7 +60,7 @@ jobs:
       - name: Build the zip
         uses: BigWigsMods/packager@v2
         with:
-          args: -d -n "{package-name}_{project-version}"
+          args: -d -n "{package-name}_{project-version}:{project-version}"
 
       - name: Keep the dry run output
         if: inputs.dry_run
