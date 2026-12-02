@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
 Cuts a release: files the Unreleased changelog entries under the new version,
-updates the TOC versions, commits "Bump to v<version>", and tags it.
+updates the changelog's compare links and the TOC versions, commits
+"Bump to v<version>", and tags it.
 
 .DESCRIPTION
 Run by the Prepare release workflow (.github/workflows/prepare-release.yml), which
@@ -82,10 +83,20 @@ try {
         }
 
         if ($prerelease) {
-            $lines
-        } else {
-            @($lines[0..$start]) + '' + "- $tag" + @($lines[($start + 1)..($lines.Count - 1)])
+            return $lines
         }
+
+        # Compare links: "[unreleased]" now starts from the new tag, and the new version gets
+        # a link from the tag "[unreleased]" started from (the last full release).
+        $link = [Array]::FindIndex([string[]]$lines, [Predicate[string]] { $args[0] -match '^\[unreleased\]:' })
+        if ($link -lt 0 -or $lines[$link].TrimEnd() -notmatch '^\[unreleased\]:\s*(?<base>\S+/compare/)(?<previous>\S+?)\.\.\.(?<head>\S+)$') {
+            throw "CHANGELOG.txt has no '[unreleased]: <repo>/compare/<tag>...<branch>' link."
+        }
+        $base, $previous, $head = $Matches.base, $Matches.previous, $Matches.head
+        $lines[$link] = "[unreleased]: $base$tag...$head"
+        $lines = @($lines[0..$link]) + "[$Version]: $base$previous...$tag" + @($lines | Select-Object -Skip ($link + 1))
+
+        @($lines[0..$start]) + '' + "- $tag" + @($lines[($start + 1)..($lines.Count - 1)])
     }
 
     # TOCs: every "## Version:" line
