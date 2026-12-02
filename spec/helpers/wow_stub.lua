@@ -15,7 +15,7 @@ Stub.FLAVORS = {
     mists = { project = 19, version = "5.5.4", build = "64000", interface = 50504, legacy = true, linkById = true },
     -- Forever reports WOW_PROJECT_CAMELOT (18) since build 70245; early betas reported mainline (1).
     forever = { project = 18, version = "1.60.1", build = "70338", interface = 16001, modern = true },
-    retail = { project = 1, version = "12.0.5", build = "65000", interface = 120105, modern = true, retail = true },
+    retail = { project = 1, version = "12.1.7", build = "65000", interface = 120107, modern = true, retail = true },
 }
 
 Stub.PLAYER = { name = "Frauke", realm = "Area 52", classFile = "WARRIOR", classId = 1, level = 60, guid = "Player-1-00000001" }
