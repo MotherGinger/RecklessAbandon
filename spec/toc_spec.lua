@@ -5,7 +5,7 @@ local TOCS = {
     ["RecklessAbandon_TBC.toc"] = "20506",
     ["RecklessAbandon_Mists.toc"] = "50504",
     ["RecklessAbandon_Camelot.toc"] = "16001", -- WoW Forever reads _Camelot, not _Forever
-    ["RecklessAbandon_Mainline.toc"] = "120105",
+    ["RecklessAbandon_Mainline.toc"] = "120107",
 }
 local REQUIRED = { "Title", "Notes", "Author", "Version", "SavedVariables", "SavedVariablesPerCharacter", "X-Curse-Project-ID", "X-Wago-ID" }
 local NOTE_LOCALES = { "deDE", "esES", "esMX", "frFR", "itIT", "ptBR", "ruRU", "zhCN", "zhTW" }
