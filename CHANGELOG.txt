@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to Semantic Versioning.
 
 - Unreleased
+
+- v3.2.0
   - Added
     - Questie integration (Classic, TBC, Mists, Forever), on by default when Questie is installed. Turn it off under Integrations in the settings
     - Item Quest Protection: quests that can only be started from an item are excluded from group abandons and automation
@@ -407,7 +409,8 @@ This project adheres to Semantic Versioning.
     - Command line for abandoning all quests
     - Documentation
 
-[unreleased]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.1.1...main
+[unreleased]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.2.0...main
+[3.2.0]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.0.19...v3.1.0
 [3.0.19]: https://github.com/MotherGinger/RecklessAbandon/compare/v3.0.18..v3.0.19
