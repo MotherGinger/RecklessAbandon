@@ -179,6 +179,7 @@ globals = {
     "UIParent",
     "WorldFrame",
     "WorldMapFrame",
+    "SmartNavigation_MarkFrameIgnored",
 
     -- FrameXML globals
     "ChatFontNormal",

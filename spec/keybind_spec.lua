@@ -130,3 +130,69 @@ for _, flavor in ipairs({ "retail", "forever" }) do
         end)
     end)
 end
+
+-- * Gamepad navigation treats any frame with an OnMouseDown script as a button it can land on.
+-- * The catchers are for mouse clicks only, so they opt out through the client's own call,
+-- * which sets the flag securely (setting the field ourselves would taint the navigation code).
+for _, flavor in ipairs(Loader.FLAVORS) do
+    describe("quest row keybinds under gamepad navigation on " .. flavor, function()
+        after_each(function()
+            _G.SmartNavigation_MarkFrameIgnored = nil
+        end)
+
+        it("keep each row's catcher out of gamepad navigation", function()
+            local ignored = {}
+            local E, Stub = Loader.Boot(flavor, {
+                questLog = LOG,
+                before = function()
+                    _G.SmartNavigation_MarkFrameIgnored = function(frame, dontPropagate)
+                        ignored[#ignored + 1] = { frame = frame, dontPropagate = dontPropagate }
+                    end
+                end
+            })
+            Stub.OpenQuestLog()
+
+            local catcher = E.rowCatchers[Stub.QuestLogRow(101)]
+            local marks = 0
+            for _, entry in ipairs(ignored) do
+                if entry.frame == catcher then
+                    marks = marks + 1
+                    assert.is_nil(entry.dontPropagate)
+                end
+            end
+            assert.are.equal(1, marks)
+            assert.is_nil(rawget(catcher, "smartNavigationIgnored"))
+        end)
+
+        it("wait for combat to end, since the client refuses the call and complains in chat", function()
+            local ignored, calledInCombat = {}, false
+            local E, Stub = Loader.Boot(flavor, {
+                questLog = LOG,
+                before = function()
+                    _G.SmartNavigation_MarkFrameIgnored = function(frame)
+                        calledInCombat = calledInCombat or _G.InCombatLockdown()
+                        ignored[frame] = (ignored[frame] or 0) + 1
+                    end
+                end
+            })
+            Stub.state.inCombat = true
+            Stub.OpenQuestLog()
+            local catcher = E.rowCatchers[Stub.QuestLogRow(101)]
+            assert.is_truthy(catcher)
+            assert.is_nil(next(ignored))
+
+            Stub.state.inCombat = false
+            Stub.Fire("PLAYER_REGEN_ENABLED")
+            Stub.Fire("PLAYER_REGEN_ENABLED")
+            assert.are.equal(1, ignored[catcher])
+            assert.is_false(calledInCombat)
+        end)
+
+        it("still make catchers on a client without gamepad navigation", function()
+            local E, Stub = Loader.Boot(flavor, { questLog = LOG })
+            Stub.OpenQuestLog()
+            assert.is_truthy(E.rowCatchers[Stub.QuestLogRow(101)])
+            assert.are.same({}, Stub.state.errors)
+        end)
+    end)
+end

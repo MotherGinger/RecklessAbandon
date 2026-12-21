@@ -885,6 +885,7 @@ function E:Initialize()
 
 	E:NormalizeSettings()
 	E:RegisterEvent("MODIFIER_STATE_CHANGED", "UpdateRowCatchers")
+	E:RegisterEvent("PLAYER_REGEN_ENABLED", "IgnoreCatchersInGamepadNavigation")
 
 	local QuestFrame = E.hasQuestMapFrame and QuestMapFrame or QuestLogFrame
 	-- * Added in Retail 11.1.0: Render buttons are hidden while the quest details pane is open

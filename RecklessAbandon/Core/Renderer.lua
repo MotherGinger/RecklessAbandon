@@ -166,6 +166,24 @@ local function onCatcherMouseDown(catcher, button)
     end
 end
 
+-- * Catchers gamepad navigation hasn't been told to skip yet
+local catchersToIgnore = {}
+
+-- * Gamepad navigation counts any frame with an OnMouseDown script as a button it can land on.
+-- * Catchers only serve modifier clicks with the mouse, so keep them out. The client's call sets the
+-- * flag securely; setting smartNavigationIgnored ourselves would taint the navigation code that reads it.
+-- * In combat the client refuses the call and blames an addon in chat, so this runs again when combat ends.
+function E:IgnoreCatchersInGamepadNavigation()
+    if not SmartNavigation_MarkFrameIgnored or InCombatLockdown() then
+        return
+    end
+
+    for catcher in pairs(catchersToIgnore) do
+        SmartNavigation_MarkFrameIgnored(catcher)
+        catchersToIgnore[catcher] = nil
+    end
+end
+
 -- * rightEdge is a control on the row that must keep working, like the tracking checkbox
 local function EnsureRowCatcher(row, rightEdge)
     if E.rowCatchers[row] then
@@ -187,7 +205,11 @@ local function EnsureRowCatcher(row, rightEdge)
         catcher:SetAllPoints(row)
     end
     catcher:Hide()
+
     E.rowCatchers[row] = catcher
+
+    catchersToIgnore[catcher] = true
+    E:IgnoreCatchersInGamepadNavigation()
 end
 
 -- * Sets up a quest's abandon button and returns it; the caller places it on the row.

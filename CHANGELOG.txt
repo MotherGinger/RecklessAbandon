@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to Semantic Versioning.
 
 - Unreleased
+  - Fixed
+    - Gamepad navigation no longer treats the quest log keybinding areas as buttons, a possible source of "action forbidden" errors when closing the map in gamepad mode
 
 - v3.2.0
   - Added
